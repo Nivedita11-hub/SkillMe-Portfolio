@@ -119,6 +119,18 @@ header.navbar {
     color: var(--bg-dark);
 }
 
+/* Mobile hamburger menu button */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--coral);
+    color: var(--salmon);
+    font-size: 1.5rem;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 /* =================================
    3. HERO SECTION
 ================================= */
@@ -320,8 +332,37 @@ header.navbar {
     gap: 20px;
 }
 
+
+/* PROJECT FILTER BUTTONS */
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 24px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--border);
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--coral);
+    color: var(--bg-dark);
+    border-color: var(--coral);
+}
+
+
 .project-card {
-    flex: 1 1 300px;
+    flex: 0 1 calc((100% - 48px) / 3);
     min-width: 0;
     min-height: 300px;
     padding: 30px;
@@ -587,23 +628,40 @@ footer.footer {
 
 @media (max-width: 600px) {
     header.navbar {
-        justify-content: center;
-        padding: 15px 5%;
+        justify-content: space-between;
+        padding: 12px 6%;
+        position: sticky;
     }
 
     .logo {
-        width: 100%;
-        text-align: center;
+        width: auto;
+        text-align: left;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 22px;
+        background: var(--bg-dark);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
     }
 
     .nav-links a {
-        font-size: 0.75rem;
+        font-size: 0.9rem;
     }
 
     .nav-button {
@@ -681,4 +739,36 @@ button:focus-visible,
 .certificate-card img:focus-visible {
     outline: 2px solid var(--salmon);
     outline-offset: 4px;
+}
+
+
+/* MOBILE PROJECT LAYOUT */
+@media (max-width: 600px) {
+
+    .project-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .project-card {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .project-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .project-card p {
+        overflow-wrap: break-word;
+    }
+
+    .project-card a {
+        align-self: flex-start;
+    }
+
 }
